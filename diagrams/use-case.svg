@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+<defs>
+  <style>
+    .title{font:700 29px 'DejaVu Sans',Arial,sans-serif;fill:#17243a}
+    .subtitle{font:15px 'DejaVu Sans',Arial,sans-serif;fill:#66758c}
+    .actor{stroke:#17243a;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .actor-label{font:700 20px 'DejaVu Sans',Arial,sans-serif;fill:#17243a}
+    .uc{fill:#f4f7ff;stroke:#2855d9;stroke-width:2.5}
+    .uc-text{font:600 16px 'DejaVu Sans',Arial,sans-serif;fill:#17243a;text-anchor:middle}
+    .assoc{stroke:#536985;stroke-width:2.2;fill:none}
+    .boundary{fill:#fbfcff;stroke:#8299c8;stroke-width:2.5}
+    .boundary-title{font:700 20px 'DejaVu Sans',Arial,sans-serif;fill:#2855d9}
+  </style>
+</defs>
+<rect width="1600" height="1040" fill="#ffffff"/>
+<text x="800" y="48" text-anchor="middle" class="title">Диаграмма вариантов использования</text>
+<text x="800" y="76" text-anchor="middle" class="subtitle">Предметная область: школа иностранных языков «Языковой портал»</text>
+<rect x="285" y="112" width="1030" height="850" rx="24" class="boundary"/>
+<text x="800" y="148" text-anchor="middle" class="boundary-title">Информационная система школы</text>
+<!-- Client actor -->
+<g transform="translate(130 480)">
+  <circle cx="0" cy="0" r="24" class="actor"/>
+  <path d="M0 24 L0 112 M-46 60 L46 60 M0 112 L-42 170 M0 112 L42 170" class="actor"/>
+  <text x="0" y="207" text-anchor="middle" class="actor-label">Клиент</text>
+</g>
+<!-- Manager actor -->
+<g transform="translate(1470 480)">
+  <circle cx="0" cy="0" r="24" class="actor"/>
+  <path d="M0 24 L0 112 M-46 60 L46 60 M0 112 L-42 170 M0 112 L42 170" class="actor"/>
+  <text x="0" y="207" text-anchor="middle" class="actor-label">Менеджер</text>
+</g>
+<!-- Associations: client -->
+<path class="assoc" d="M176 540 L315 260"/><path class="assoc" d="M176 540 L315 410"/><path class="assoc" d="M176 540 L315 560"/><path class="assoc" d="M176 540 L315 710"/><path class="assoc" d="M176 540 L315 860"/>
+<!-- Associations: manager -->
+<path class="assoc" d="M1424 540 L1285 260"/><path class="assoc" d="M1424 540 L1285 410"/><path class="assoc" d="M1424 540 L1285 560"/><path class="assoc" d="M1424 540 L1285 710"/><path class="assoc" d="M1424 540 L1285 860"/>
+<!-- Client use cases -->
+<ellipse cx="535" cy="260" rx="220" ry="48" class="uc"/><text x="535" y="266" class="uc-text">Выбрать языковой курс</text>
+<ellipse cx="535" cy="410" rx="220" ry="48" class="uc"/><text x="535" y="404" class="uc-text"><tspan x="535">Оставить заявку</tspan><tspan x="535" dy="21">и указать контактные данные</tspan></text>
+<ellipse cx="535" cy="560" rx="220" ry="48" class="uc"/><text x="535" y="566" class="uc-text">Предоставить документ об оплате</text>
+<ellipse cx="535" cy="710" rx="220" ry="48" class="uc"/><text x="535" y="716" class="uc-text">Получить сертификат после курса</text>
+<ellipse cx="535" cy="860" rx="220" ry="48" class="uc"/><text x="535" y="854" class="uc-text"><tspan x="535">Получить уведомление</tspan><tspan x="535" dy="21">о переносе или отмене занятий</tspan></text>
+<!-- Manager use cases -->
+<ellipse cx="1065" cy="260" rx="220" ry="48" class="uc"/><text x="1065" y="254" class="uc-text"><tspan x="1065">Связаться с клиентом</tspan><tspan x="1065" dy="21">и уточнить детали</tspan></text>
+<ellipse cx="1065" cy="410" rx="220" ry="48" class="uc"/><text x="1065" y="416" class="uc-text">Проверить документ об оплате</text>
+<ellipse cx="1065" cy="560" rx="220" ry="48" class="uc"/><text x="1065" y="566" class="uc-text">Записать слушателя на курс</text>
+<ellipse cx="1065" cy="710" rx="220" ry="48" class="uc"/><text x="1065" y="704" class="uc-text"><tspan x="1065">Вести учет слушателей</tspan><tspan x="1065" dy="21">и списков групп</tspan></text>
+<ellipse cx="1065" cy="860" rx="220" ry="48" class="uc"/><text x="1065" y="854" class="uc-text"><tspan x="1065">Отправить email-уведомление</tspan><tspan x="1065" dy="21">о переносе или отмене занятий</tspan></text>
+</svg>

@@ -1,0 +1,23 @@
+digraph UseCases {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.55", ranksep="0.8", fontname="DejaVu Sans", labelloc="t", label="Диаграмма вариантов использования — школа иностранных языков", fontsize=20];
+  node [fontname="DejaVu Sans", fontsize=11, color="#2855d9", fontcolor="#17243a", penwidth=1.5];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#536985", penwidth=1.3, arrowhead=none];
+  client [shape=plaintext, label="Клиент", fontsize=16];
+  manager [shape=plaintext, label="Менеджер", fontsize=16];
+  subgraph cluster_system {
+    label="Информационная система школы"; color="#8299c8"; style="rounded"; penwidth=1.5; margin=22;
+    node [shape=ellipse, style="filled", fillcolor="#f4f7ff", width=2.8, height=.65];
+    choose [label="Выбрать языковой курс"];
+    apply [label="Оставить заявку и указать контактные данные"];
+    payment_doc [label="Предоставить документ об оплате"];
+    certificate [label="Получить сертификат после курса"];
+    receive_notice [label="Получить уведомление о переносе или отмене занятий"];
+    clarify [label="Связаться с клиентом и уточнить детали"];
+    verify [label="Проверить документ об оплате"];
+    enroll [label="Записать слушателя на курс"];
+    groups [label="Вести учет слушателей и списков групп"];
+    send_notice [label="Отправить email-уведомление о переносе или отмене занятий"];
+  }
+  client -> choose; client -> apply; client -> payment_doc; client -> certificate; client -> receive_notice;
+  manager -> clarify; manager -> verify; manager -> enroll; manager -> groups; manager -> send_notice;
+}

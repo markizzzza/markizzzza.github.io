@@ -1,0 +1,21 @@
+digraph Classes {
+ graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.55", ranksep="0.82", splines=polyline, fontname="DejaVu Sans", labelloc="t", label="Диаграмма классов — школа иностранных языков", fontsize=20];
+ node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#536985", penwidth=1.3, arrowhead=none];
+ Client [label=< <TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" CELLSPACING="0" COLOR="#2855d9"><TR><TD BGCOLOR="#dfe9ff"><B>Клиент</B></TD></TR><TR><TD ALIGN="LEFT">- clientId: int<BR ALIGN="LEFT"/>- fullName: string<BR ALIGN="LEFT"/>- phone: string<BR ALIGN="LEFT"/>- email: string</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f7f9ff">+ chooseCourse()<BR ALIGN="LEFT"/>+ submitPaymentDocument()</TD></TR></TABLE> >];
+ Manager [label=< <TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" CELLSPACING="0" COLOR="#2855d9"><TR><TD BGCOLOR="#dfe9ff"><B>Менеджер</B></TD></TR><TR><TD ALIGN="LEFT">- managerId: int<BR ALIGN="LEFT"/>- fullName: string<BR ALIGN="LEFT"/>- email: string</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f7f9ff">+ clarifyRequest()<BR ALIGN="LEFT"/>+ verifyPayment()<BR ALIGN="LEFT"/>+ enrollListener()<BR ALIGN="LEFT"/>+ manageGroups()<BR ALIGN="LEFT"/>+ sendNotice()</TD></TR></TABLE> >];
+ Course [label=< <TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" CELLSPACING="0" COLOR="#2855d9"><TR><TD BGCOLOR="#dfe9ff"><B>Курс</B></TD></TR><TR><TD ALIGN="LEFT">- courseId: int<BR ALIGN="LEFT"/>- title: string<BR ALIGN="LEFT"/>- description: string<BR ALIGN="LEFT"/>- price: decimal</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f7f9ff">+ getInformation()</TD></TR></TABLE> >];
+ Enrollment [label=< <TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" CELLSPACING="0" COLOR="#d48a18"><TR><TD BGCOLOR="#fff3d4"><B>ЗаписьНаКурс</B></TD></TR><TR><TD ALIGN="LEFT">- enrollmentId: int<BR ALIGN="LEFT"/>- dateCreated: datetime<BR ALIGN="LEFT"/>- status: string</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#fffaf0">+ create()<BR ALIGN="LEFT"/>+ changeStatus()</TD></TR></TABLE> >];
+ Payment [label=< <TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" CELLSPACING="0" COLOR="#d48a18"><TR><TD BGCOLOR="#fff3d4"><B>ПлатёжныйДокумент</B></TD></TR><TR><TD ALIGN="LEFT">- documentId: int<BR ALIGN="LEFT"/>- fileName: string<BR ALIGN="LEFT"/>- submittedAt: datetime<BR ALIGN="LEFT"/>- verified: bool</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#fffaf0">+ submit()<BR ALIGN="LEFT"/>+ verify()</TD></TR></TABLE> >];
+ Group [label=< <TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" CELLSPACING="0" COLOR="#18966f"><TR><TD BGCOLOR="#e2f5ee"><B>УчебнаяГруппа</B></TD></TR><TR><TD ALIGN="LEFT">- groupId: int<BR ALIGN="LEFT"/>- name: string<BR ALIGN="LEFT"/>- capacity: int (6–8)<BR ALIGN="LEFT"/>- schedule: string</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f7fffb">+ addListener()<BR ALIGN="LEFT"/>+ updateSchedule()</TD></TR></TABLE> >];
+ Certificate [label=< <TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" CELLSPACING="0" COLOR="#18966f"><TR><TD BGCOLOR="#e2f5ee"><B>Сертификат</B></TD></TR><TR><TD ALIGN="LEFT">- certificateId: int<BR ALIGN="LEFT"/>- issueDate: date<BR ALIGN="LEFT"/>- number: string</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#f7fffb">+ issue()</TD></TR></TABLE> >];
+ Notification [label=< <TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" CELLSPACING="0" COLOR="#8b5dc7"><TR><TD BGCOLOR="#f4e8ff"><B>EmailУведомление</B></TD></TR><TR><TD ALIGN="LEFT">- notificationId: int<BR ALIGN="LEFT"/>- subject: string<BR ALIGN="LEFT"/>- message: string<BR ALIGN="LEFT"/>- sentAt: datetime<BR ALIGN="LEFT"/>- recipientEmail: string</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#fcf8ff">+ sendEmail()</TD></TR></TABLE> >];
+ Client -> Enrollment [label="1       0..*"];
+ Course -> Enrollment [label="1       0..*"];
+ Manager -> Enrollment [label="1       0..*"];
+ Enrollment -> Payment [label="1       0..1"];
+ Course -> Group [label="1       0..*"];
+ Manager -> Group [label="1       0..*"];
+ Enrollment -> Certificate [label="1       0..1"];
+ Manager -> Notification [label="1       0..*"];
+}
