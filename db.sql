@@ -1,11 +1,16 @@
-CREATE DATABASE grace_fitness;
-USE grace_fitness;
 
-CREATE TABLE clients (
+CREATE DATABASE IF NOT EXISTS language_school
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE language_school;
+
+CREATE TABLE IF NOT EXISTS applications (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    fio VARCHAR(100) NOT NULL,
-    phone VARCHAR(20) NOT NULL,
-    email VARCHAR(100) NOT NULL,
-    service VARCHAR(50) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    full_name VARCHAR(150) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    tariff VARCHAR(30) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(30) NOT NULL DEFAULT 'Новая'
 );

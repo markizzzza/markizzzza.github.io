@@ -1,58 +1,99 @@
-document.getElementById('booking-form').addEventListener('submit', function(e) {
-    e.preventDefault();
 
-    let isValid = true;
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('booking-form');
 
-    document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
-    document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+    if (!form) return;
 
-    const fio = document.getElementById('fio');
-    const phone = document.getElementById('phone');
-    const email = document.getElementById('email');
-    const tariff = document.getElementById('tariff');
-    const policy = document.getElementById('policy');
+    const fields = {
+        fio: document.getElementById('fio'),
+        phone: document.getElementById('phone'),
+        email: document.getElementById('email'),
+        tariff: document.getElementById('tariff'),
+        policy: document.getElementById('policy')
+    };
 
-    const fioRegex = /^[А-Яа-яЁё\s]+$/;
-    const phoneRegex = /^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const successMessage = document.getElementById('success-message');
+    const submitButton = form.querySelector('button[type="submit"]');
 
-    if (!fioRegex.test(fio.value.trim()) || fio.value.trim() === '') {
-        showError(fio, 'error-fio', 'Введите корректное ФИО');
-        isValid = false;
+    function showError(id, message) {
+        document.getElementById(`error-${id}`).textContent = message;
     }
 
-    if (!phoneRegex.test(phone.value.trim())) {
-        showError(phone, 'error-phone', 'Формат: +7(XXX)-XXX-XX-XX');
-        isValid = false;
+    function clearErrors() {
+        ['fio', 'phone', 'email', 'tariff', 'policy'].forEach(id => {
+            showError(id, '');
+        });
+
+        successMessage.textContent = '';
     }
 
-    if (!emailRegex.test(email.value.trim())) {
-        showError(email, 'error-email', 'Введите корректный Email');
-        isValid = false;
+    function validateForm() {
+        clearErrors();
+
+        let valid = true;
+
+        const fio = fields.fio.value.trim();
+        const phone = fields.phone.value.trim();
+        const email = fields.email.value.trim();
+        const tariff = fields.tariff.value;
+
+        if (!/^[А-Яа-яЁё\s-]{5,150}$/.test(fio)) {
+            showError('fio', 'Введите ФИО кириллицей.');
+            valid = false;
+        }
+
+        if (!/^[0-9+\s()\-]{6,30}$/.test(phone)) {
+            showError('phone', 'Введите корректный номер телефона.');
+            valid = false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showError('email', 'Введите корректный Email.');
+            valid = false;
+        }
+
+        if (!['vygodny', 'comfort', 'usil'].includes(tariff)) {
+            showError('tariff', 'Выберите тариф.');
+            valid = false;
+        }
+
+        if (!fields.policy.checked) {
+            showError('policy', 'Необходимо согласиться на обработку персональных данных.');
+            valid = false;
+        }
+
+        return valid;
     }
 
-    if (tariff.value === '') {
-        showError(tariff, 'error-tariff', 'Выберите тариф');
-        isValid = false;
-    }
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
 
-    if (!policy.checked) {
-        document.getElementById('error-policy').textContent = 'Необходимо согласие';
-        isValid = false;
-    }
+        if (!validateForm()) return;
 
-    if (isValid) {
-        document.getElementById('success-message').textContent = 'Вы успешно записаны!';
-        this.reset(); 
-    }
-});
+        submitButton.disabled = true;
+        submitButton.textContent = 'Отправка...';
 
-function showError(input, errorId, text) {
-    input.classList.add('input-error');
-    document.getElementById(errorId).textContent = text;
-}
+        try {
+            const response = await fetch('save_booking.php', {
+                method: 'POST',
+                body: new FormData(form)
+            });
 
-document.getElementById('phone').addEventListener('input', function (e) {
-    let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
-    e.target.value = !x[2] ? x[1] : '+' + x[1] + '(' + x[2] + ') - ' + x[3] + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : '');
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Не удалось отправить заявку.');
+            }
+
+            successMessage.textContent = result.message;
+            form.reset();
+
+        } catch (error) {
+            successMessage.textContent =
+                error.message || 'Ошибка соединения с сервером. Попробуйте позже.';
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Записаться';
+        }
+    });
 });
