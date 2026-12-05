@@ -9,7 +9,7 @@
 <body>
     <header class="header">
         <div class="container header-inner">
-            <div class="header-left">ФИТНЕС-КЛУБ "Грация"</div>
+            <div class="header-left">Школа "Языковой портал"</div>
             <div class="header-logo">
                 <img src="css/logo.png" alt="Логотип" height="40">
             </div>
@@ -24,7 +24,7 @@
     <main class="main-content section-grey">    
         <div class="container">
             <div class="form-container">
-                <h2 class="form-title">Запись на занятие</h2>
+                <h2 class="form-title">Запись на бесплатный урок</h2>
                 <p class="form-subtitle">Оставьте заявку, и мы свяжемся с вами для подтверждения!</p>
                 
                 <form id="booking-form" novalidate>
@@ -50,21 +50,20 @@
                         <label>Выберите тариф</label>
                         <select id="tariff">
                             <option value="">-- Выберите --</option>
-                            <option value="vygodny">Выгодный (Групповые занятия)</option>
-                            <option value="comfort">Комфортный (Мини-группы 2-3 чел.)</option>
-                            <option value="usil">Усиленный (Индивидуальные занятия)</option>
+                            <option value="vygodny">Выгодный (без отмен и переносов)</option>
+                            <option value="comfort">Комфортный (можно отменять уроки)</option>
+                            <option value="usil">Усиленный (избранные преподаватели и сопровождение методиста)</option>
                         </select>
                         <span class="error-msg" id="error-tariff"></span>
                     </div>
 
                     <div class="form-group checkbox-group">
                         <input type="checkbox" id="policy">
-                        <label for="policy">Я согласен с политикой клуба</label>
+                        <label for="policy">Я согласен на обработку персональных данных</label>
                     </div>
                     <span class="error-msg" id="error-policy"></span>
 
-                    <!-- Кнопку добавил, так как на скрине ее не видно (возможно, обрезана) -->
-                    <button type="submit" class="btn btn-full">Отправить</button>
+                    <button type="submit" class="btn btn-full">Записаться</button>
                     
                     <div id="success-message" class="success-msg"></div>
                 </form>
