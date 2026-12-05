@@ -326,32 +326,3 @@ a {
 .footer p {
     margin-bottom: 5px;
 }
-
-@media (max-width: 768px) {
-    .header-inner {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-    }
-    .header-left, .header-right, .header-logo {
-        width: 100%;
-        text-align: center;
-    }
-    .header-right a {
-        margin: 0 10px;
-    }
-    .hero-inner {
-        flex-direction: column;
-        text-align: center;
-        gap: 20px;
-    }
-    .hero-text-right {
-        max-width: 100%;
-    }
-    .features-grid, .services-grid, .calc-form {
-        flex-direction: column;
-    }
-    .service-card img {
-        height: 200px;
-    }
-}
