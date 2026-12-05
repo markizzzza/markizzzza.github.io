@@ -153,7 +153,6 @@ a {
     font-size: 13px;
 }
 
-/* --- Отзывы --- */
 .review-box {
     background-color: #ffffff;
     border: 1px solid #ccc;
@@ -161,7 +160,6 @@ a {
     font-size: 14px;
 }
 
-/* --- Страница Услуг --- */
 .services-grid {
     display: flex;
     justify-content: space-between;
@@ -178,7 +176,7 @@ a {
 
 .service-card img {
     width: 100%;
-    height: 150px;
+    height: 110px;
     object-fit: cover;
 }
 

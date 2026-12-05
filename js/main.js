@@ -20,5 +20,5 @@ function prevSlide() {
 
 if (slides.length > 0) {
     showSlide(0);
-    setInterval(nextSlide, 5000); // Автопрокрутка каждые 5 секунд
+    setInterval(nextSlide, 5000); 
 }
